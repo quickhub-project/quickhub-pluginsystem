@@ -55,7 +55,7 @@ public:
         the Plugins, these dependencies can be indicated (Just add the plugin names to a QSet<QString> anf return it).
         The plugin loader will unravel the dependencies and will adapt the initialization sequence accordingly.
     */
-    virtual QSet<QString> requires(){return QSet<QString>();};
+    Q_INVOKABLE virtual QSet<QString> requires(){return QSet<QString>();};
 
     /*!
         \fn IPlugin::getPluginName()

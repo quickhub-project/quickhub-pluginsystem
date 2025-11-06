@@ -34,15 +34,15 @@ void PluginManager::loadPlugins(QVariantMap parameters)
     if (pluginsDir.dirName().toLower() == "debug" || pluginsDir.dirName().toLower() == "release")
         pluginsDir.cdUp();
     pluginsDir.cd("plugins");
-    #elif defined(Q_OS_MAC)
-    qDebug()<<"(OS X)";
-    pluginsDir = QDir(QCoreApplication::instance()->applicationDirPath());
-    if (pluginsDir.dirName() == "MacOS") {
-        pluginsDir.cdUp();
-        pluginsDir.cdUp();
-        pluginsDir.cdUp();
-        pluginsDir.cd("plugins");
-    }
+    // #elif defined(Q_OS_MAC)
+    // qDebug()<<"(OS X)";
+    // pluginsDir = QDir(QCoreApplication::instance()->applicationDirPath()+"/plugins");
+    // if (pluginsDir.dirName() == "MacOS") {
+    //     pluginsDir.cdUp();
+    //     pluginsDir.cdUp();
+    //     pluginsDir.cdUp();
+    //     pluginsDir.cd("plugins");
+    // }
     #else
     pluginsDir = QDir(QCoreApplication::instance()->applicationDirPath()+"/plugins/");
     #endif

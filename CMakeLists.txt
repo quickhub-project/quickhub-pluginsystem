@@ -41,12 +41,19 @@ target_include_directories(QHPluginSystem PUBLIC
     $<INSTALL_INTERFACE:include/quickhub-pluginsystem>
 )
 
+# Set output directory to plugins
+set_target_properties(QHPluginSystem PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/plugins
+    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin/plugins
+)
+
 install(TARGETS QHPluginSystem
     EXPORT QHPluginSystemTargets
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}/plugins
+    ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}/plugins
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}/plugins
 )
+
 
 install(DIRECTORY src/
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/quickhub-pluginsystem

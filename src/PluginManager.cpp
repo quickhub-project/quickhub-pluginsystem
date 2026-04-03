@@ -76,6 +76,8 @@ void PluginManager::loadPlugins(QVariantMap parameters)
         IPlugin* plugin = it.value();
         init(plugin, parameters);
     }
+
+    Q_EMIT allPluginsInitialized();
 }
 
 void PluginManager::addObject(QObject *object)

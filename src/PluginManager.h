@@ -70,6 +70,7 @@ private:
 signals:
     void objectAdded(QObject *object);
     void objectAboutToRemove(QObject *object);
+    void allPluginsInitialized();
 
 public slots:
 };
